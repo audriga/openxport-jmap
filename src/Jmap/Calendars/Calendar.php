@@ -13,6 +13,7 @@ class Calendar implements JsonSerializable
     private $description;
     private $color;
     private $sortOrder;
+    private $isDefault;
     private $isVisible;
     private $shareWith;
     private $role;
@@ -72,6 +73,16 @@ class Calendar implements JsonSerializable
     public function setSortOrder($sortOrder)
     {
         $this->sortOrder = $sortOrder;
+    }
+
+    public function getIsDefault()
+    {
+        return $this->isDefault;
+    }
+
+    public function setIsDefault($isDefault)
+    {
+        $this->isDefault = $isDefault;
     }
 
     public function getIsVisible()
@@ -237,6 +248,7 @@ class Calendar implements JsonSerializable
             "description" => $this->getDescription(),
             "color" => $this->getColor(),
             "sortOrder" => $this->getSortOrder(),
+            "isDefault" => $this->getIsDefault(),
             "isVisible" => $this->getIsVisible(),
             "shareWith" => $this->getShareWith(),
             "role" => $this->getRole(),
