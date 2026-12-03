@@ -69,7 +69,11 @@ class SpeakToAs extends TypeableEntity implements JsonSerializable
             $instance->setGrammaticalGender($json->grammaticalGender);
         }
         if (isset($json->pronouns)) {
-            $instance->setPronouns((array) $json->pronouns);
+            $pronouns = [];
+            foreach ($json->pronouns as $id => $data) {
+                $pronouns[$id] = Pronouns::fromJson($data);
+            }
+            $instance->setPronouns($pronouns);
         }
 
         return $instance;
