@@ -66,7 +66,9 @@ class ContactCardSetMethod extends SetMethod
 
                     $remappedContactMap = [];
                     if (!empty($mappedContact)) {
-                        $contactData = reset($mappedContact);
+                        // mapFromJmap() result is keyed by tempId, unwrap that before unwrapping the list
+                        $contactDataByTempId = reset($mappedContact);
+                        $contactData = reset($contactDataByTempId);
                         $remappedContactMap[$id] = $contactData;
                     }
 
