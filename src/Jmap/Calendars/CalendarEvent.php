@@ -33,6 +33,7 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
     private $links;
     private $locale;
     private $keywords;
+    private $categories;
     private $recurrenceRule;
     private $recurrenceRules;
     private $recurrenceOverrides;
@@ -284,6 +285,16 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
     public function setKeywords($keywords)
     {
         $this->keywords = $keywords;
+    }
+
+    public function getCategories()
+    {
+        return $this->categories;
+    }
+
+    public function setCategories($categories)
+    {
+        $this->categories = $categories;
     }
 
     /* Deprecated in newest JSCalendar spec */
@@ -619,6 +630,7 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
             "links" => $this->getLinks(),
             "locale" => $this->getLocale(),
             "keywords" => $this->getKeywords(),
+            "categories" => $this->getCategories(),
             "recurrenceRule" => $this->getRecurrenceRule(),
             "recurrenceRules" => $this->getRecurrenceRules(),
             "recurrenceOverrides" => $this->getRecurrenceOverrides(),
@@ -760,7 +772,7 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
                 // These properties are saved as associative arrays, so doing this prevents them from being
                 // saved as stdClass objects through json_decode().
                 if (
-                    $key == "keywords" || $key == "replyTo" ||
+                    $key == "keywords" || $key == "categories" || $key == "replyTo" ||
                     $key == "calendarIds" || $key == "customProperties" ||
                     $key == "requestStatus"
                 ) {
