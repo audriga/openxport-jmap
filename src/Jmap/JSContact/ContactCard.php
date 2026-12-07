@@ -848,13 +848,26 @@ class ContactCard extends TypeableEntity implements JsonSerializable
             }
         }
 
+        $knownProps = array_merge(
+            ['id', '@type', 'properties'],
+            $simpleProps,
+            $arrayProps,
+            ['name', 'speakToAs', 'notes', 'anniversaries'],
+            array_keys($mapProps)
+        );
+        foreach ((array) $json as $name => $value) {
+            if (strpos($name, ':') !== false && !in_array($name, $knownProps, true)) {
+                $card->setProperty($name, $value);
+            }
+        }
+
         return $card;
     }
 
     #[\ReturnTypeWillChange]
     public function jsonSerialize()
     {
-        return (object) array_filter([
+        return (object) (array_filter([
             "id"             => $this->getId() ?? $this->getUid(),
             "@type"          => $this->getAtType(),   // "Card"
             "version"        => $this->getVersion(),
@@ -891,9 +904,8 @@ class ContactCard extends TypeableEntity implements JsonSerializable
             "anniversaries"  => $this->getAnniversaries(),
             "personalInfo"   => $this->getPersonalInfo(),
             "notes"          => $this->getNoteObjects(),
-            "properties" => $this->getProperties(),
         ], static function ($val) {
             return $val !== null;
-        });
+        }) + ($this->getProperties() ?? []));
     }
 }
