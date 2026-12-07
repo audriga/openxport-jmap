@@ -46,6 +46,7 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
     private $useDefaultAlerts;
     private $alerts;
     private $timeZone;
+    private $endTimeZone;
     private $color;
 
     private $customProperties;
@@ -424,6 +425,16 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
         $this->timeZone = $timeZone;
     }
 
+    public function getEndTimeZone()
+    {
+        return $this->endTimeZone;
+    }
+
+    public function setEndTimeZone($endTimeZone)
+    {
+        $this->endTimeZone = $endTimeZone;
+    }
+
     public function getColor()
     {
         return $this->color;
@@ -643,6 +654,7 @@ class CalendarEvent extends JSCalendarDataType implements JsonSerializable
             "useDefaultAlerts" => $this->getUseDefaultAlerts(),
             "alerts" => $this->getAlerts(),
             "timeZone" => $this->getTimeZone(),
+            "endTimeZone" => $this->getEndTimeZone(),
             "color" => $this->getColor(),
             "baseEventId" => $this->getBaseEventId(),
             "calendarIds" => $this->getCalendarIds() ? (object)$this->getCalendarIds() : null,

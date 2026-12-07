@@ -249,7 +249,7 @@ class PatchObject implements JsonSerializable
     public function isEmpty()
     {
         $checkProps = ['title', 'description', 'created', 'updated', 'sequence', 'start',
-                       'duration', 'timeZone', 'keywords', 'locations', 'vLocations',
+                       'duration', 'timeZone', 'endTimeZone', 'keywords', 'locations', 'vLocations',
                        'coordinates', 'url', 'relatedTo', 'virtualLocations', 'freeBusyStatus',
                        'status', 'color', 'priority', 'alerts', 'participants', 'links',
                        'showWithoutTime', 'replyTo', 'requestStatus'];
