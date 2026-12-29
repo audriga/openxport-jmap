@@ -85,9 +85,11 @@ class CalendarEventSetMethod extends SetMethod
                     $tempId = 'temp_' . md5($id);
                     $calendarEventMap = $mapper->mapFromJmap([$tempId => $mergedJsEvent], $adapter);
 
+                    // mapFromJmap() returns [[$tempId => $hash]], but update() data access
+                    // methods expect a flat $id => $hash map, so unwrap one more level here.
                     $remappedEventMap = [];
                     if (!empty($calendarEventMap)) {
-                        $eventData = reset($calendarEventMap);
+                        $eventData = reset(reset($calendarEventMap));
                         $remappedEventMap[$id] = $eventData;
                     }
 
