@@ -6,6 +6,7 @@ namespace OpenXPort\Jmap\JSContact;
 
 use JsonSerializable;
 use Calendar;
+use OpenXPort\Util\Logger;
 
 /**
  * JSContact Card object as defined in RFC 9553.
@@ -844,6 +845,9 @@ class ContactCard extends TypeableEntity implements JsonSerializable
 
         if (isset($json->properties)) {
             foreach ((array) $json->properties as $name => $value) {
+                $logger = Logger::getInstance();
+                $logger->warning("File contains property not existing in " . self::class . ": $name");
+
                 $card->setProperty($name, $value);
             }
         }
